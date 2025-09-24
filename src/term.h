@@ -12,8 +12,8 @@ struct ct_term {
   struct termios termios;
 };
 
-int getterm(struct ct_term *const term);
-void endterm(struct ct_term *const term);
+int stashterm(const struct ct_term **const term);
+void resetterm(struct ct_term *const term);
 int termsize(struct ct_term *const term);
 
 #endif /* _CURSETREE_TERM_H */
