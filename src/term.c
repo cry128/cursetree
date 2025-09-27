@@ -6,7 +6,7 @@
 #include "_ct_shared.h"
 #include "term.h"
 
-int stashterm(const struct ct_term **const term) {
+int stashterm(struct ct_term **const term) {
   struct ct_term *t = (struct ct_term *)malloc(sizeof(struct ct_term));
 
   t->fd = open("/dev/tty", O_RDONLY);

@@ -6,22 +6,19 @@
 #include "term.h"
 
 int main(void) {
-  struct ct_term *const term = (struct ct_term *)malloc(sizeof(struct ct_term));
-  if (getterm(term)) {
-    perror("getterm");
-    endterm(term);
-    exit(1);
+  struct ct_term *const term;
+  int retv = OK;
+  
+  if (stashterm(&term)) {
+    perror("saveterm");
+    exit(ERR);
   }
-
   if (termsize(term)) {
     perror("termsize");
-    endterm(term);
-    exit(1);
+    retv = ERR;
+    goto end;
   }
 
-
-  printf("\e[2J\e[1;1H");
-  
   char *line = (char *)malloc(sizeof(char) * (term->cols + 1));
   memset(line, 'X', term->cols);
   line[term->cols] = '\0';
@@ -29,8 +26,10 @@ int main(void) {
   for (int i=0; i < term->rows; i++) {
     printf("%s", line);
   }
+  printf("\n");
   sleep(3);
 
-  endterm(term);
+end:
+  resetterm(term);
   return 0;
 }
