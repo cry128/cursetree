@@ -1,7 +1,7 @@
 #include <errno.h>
 #include <stdlib.h>
 
-#include "_ct_shared.h"
+#include "ct_shared.h"
 #include "surface.h"
 
 #define ALLOC_COLS(w) ((glyph *)calloc(w, sizeof(glyph)))
