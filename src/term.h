@@ -2,20 +2,30 @@
 #define _CURSETREE_TERM_H
 
 #include <termios.h>
+#include <sys/ioctl.h>
 
-#include "_ct_shared.h"
+#include "ct_shared.h"
 
 struct ct_term {
-  int fd;
+  const int fd;
   pos cols;
   pos rows;
 
-  struct termios termios0;
   struct termios termios;
+  const struct termios termios0;
 };
 
-int stashterm(struct ct_term **const term);
-void resetterm(struct ct_term *const term);
-int termsize(struct ct_term *const term);
+static inline int ct_termsize(struct ct_term *const term) {
+  struct winsize argp;
+  if (ioctl(term->fd, TIOCGWINSZ, &argp) == -1)
+    return ERR;
+
+  term->rows = argp.ws_row;
+  term->cols = argp.ws_col;
+  return OK;
+}
+
+int ct_stashterm(struct ct_term **const term);
+void ct_resetterm(struct ct_term *const term);
 
 #endif /* _CURSETREE_TERM_H */
