@@ -20,7 +20,7 @@ fi
 if [[ "$MODE_ARG" =~ .*valgrind ]]; then
   MODE="$MODE_ARG"
   VALGRIND=true
-  PROXY='valgrind -s --log-file=logs/valgrind.log --leak-check=full --show-leak-kinds=all'
+  PROXY='valgrind -s --log-file=logs/valgrind.log --leak-check=full --show-leak-kinds=all --track-origins=yes'
   TARGET=debug
 fi
 
