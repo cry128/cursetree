@@ -26,6 +26,7 @@ static inline int ct_termsize(struct ct_term *const term) {
 }
 
 int ct_stashterm(struct ct_term **const term);
+int ct_applyterm(struct ct_term *const term);
 void ct_resetterm(struct ct_term *const term);
 
 #endif /* _CURSETREE_TERM_H */
