@@ -6,8 +6,8 @@ CFLAGS := -Wall -Wextra -O
 CDEBUG := -g
 
 # === Linker Configuration ===
-LD := ld
-LDFLAGS :=
+LD := gcc
+LDFLAGS := -lc
 
 # === GNU Make Configuration ===
 # GMAKE_JOBS defaults to the number of available logical processors

@@ -27,8 +27,8 @@ all: tests
 .PHONY: tests
 tests: $(BIN) $(BIN)/ct_test
 
-$(BIN)/ct_test: $(BUILD) $(addprefix $(BUILD)/, ct_test.o term.o surface.o)
-	$(LD) -o $@ $(filter %.o, $^)
+$(BIN)/ct_test: $(BUILD) $(addprefix $(BUILD)/, ct_test.o term.o termio.o)
+	$(LD) $(LDFLAGS) -o $@ $(filter %.o, $^)
 
 $(BUILD)/%.o: $(SRC)/%.c
 	$(CC) $(CFLAGS) -o $@ -c $^
