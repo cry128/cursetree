@@ -16,4 +16,6 @@ enum crs_termmode {
   TMODE_NORAW,
 };
 
+int termmode_raw(struct ct_term *const term);
+
 #endif /* CURSETREE_TERMIO_H */
