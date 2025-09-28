@@ -1,5 +1,4 @@
 #include <fcntl.h>
-#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 
@@ -51,3 +50,7 @@ void ct_resetterm(struct ct_term *const term) {
   free(term);
 }
 
+/* TODO: use pgetppid() and write a terminfo parser, otherwise default to TERM */
+// static inline int ct_detectterm() {
+//   secure_getenv("TERM");
+// }
